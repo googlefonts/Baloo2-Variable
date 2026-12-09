@@ -65,8 +65,7 @@ their Latin from `notofonts/latin-greek-cyrillic`.
 A Latin glyph that is still drawn in a family source overrides the shared
 one for that family. Baloo Bhaina 2 and Baloo Tamma 2 use this for their
 raised punctuation and figures. Baloo Bhaijaan 2 still has its own Latin and
-does not use the shared source yet. `README-sources.md` (in French) has the
-details.
+does not use the shared source yet. `README-sources.md` has the details.
 
 #### Requirements
 

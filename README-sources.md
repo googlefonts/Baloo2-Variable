@@ -1,171 +1,173 @@
-# Sources de Baloo 2 : une base latine commune
+# Baloo 2 sources: a shared Latin base
 
-Le latin (et les signes communs : chiffres, ponctuation, symboles) est dessiné
-**une seule fois**, dans `sources/BalooLatin.glyphs`. Chaque source de script
-ne contient plus que son écriture. Le latin est ajouté au moment du build par
-`gftools builder`, avec l'option `includeSubsets`. C'est le fonctionnement des
-dépôts Noto (`notofonts/*`), où chaque script récupère le latin de
-`notofonts/latin-greek-cyrillic`.
+The Latin (and the shared signs: figures, punctuation, symbols) is drawn
+**once**, in `sources/BalooLatin.glyphs`. Each script source holds its own
+script only. The Latin is added at build time by `gftools builder`, with the
+`includeSubsets` option. This is how the Noto repositories (`notofonts/*`)
+work: each script gets its Latin from `notofonts/latin-greek-cyrillic`.
 
 ```
 sources/
-  BalooLatin.glyphs          base latine commune : la seule à modifier pour le latin
-  BalooLatin-glyphs.txt      liste des glyphes injectés (générée, voir plus bas)
-  Baloo2.glyphs              dévanagari seulement
-  BalooBhai2.glyphs          gujarati seulement
-  BalooBhaina2.glyphs        odia + ses surcharges latines
-  BalooChettan2.glyphs       malayalam
-  BalooDa2.glyphs            bengali / assamais
-  BalooPaaji2.glyphs         gurmukhi
-  BalooTamma2.glyphs         kannada + ses surcharges latines
-  BalooTammudu2.glyphs       télougou
-  BalooThambi2.glyphs        tamoul
-  BalooBhaijaan2.glyphs      ourdou + son propre latin (pas encore branché, voir plus bas)
-builder/*.yaml               une config par famille, avec includeSubsets
-scripts/                     outils de découpage et de contrôle
+  BalooLatin.glyphs          shared Latin base: the only place to edit the Latin
+  BalooLatin-glyphs.txt      list of the glyphs added to each family (generated, see below)
+  fontinfo.yaml              font info of the ten families (see below)
+  Baloo2.glyphs              Devanagari only
+  BalooBhai2.glyphs          Gujarati only
+  BalooBhaina2.glyphs        Odia + its Latin overrides
+  BalooChettan2.glyphs       Malayalam
+  BalooDa2.glyphs            Bengali / Assamese
+  BalooPaaji2.glyphs         Gurmukhi
+  BalooTamma2.glyphs         Kannada + its Latin overrides
+  BalooTammudu2.glyphs       Telugu
+  BalooThambi2.glyphs        Tamil
+  BalooBhaijaan2.glyphs      Urdu + its own Latin (not connected yet, see below)
+builder/*.yaml               one config per family, with includeSubsets
+scripts/                     tools to split and check the sources
 ```
 
-## Ce qui est pris dans la base latine, et ce qui reste par script
+## What comes from the shared Latin, and what stays per script
 
-`includeSubsets` ne remplace **jamais** un glyphe qui existe déjà dans la source
-du script. Un glyphe latin présent dans une source de script est donc une
-**surcharge** : cette famille garde sa version.
+`includeSubsets` **never** replaces a glyph that already exists in the script
+source. A Latin glyph left in a script source is therefore an **override**:
+that family keeps its own version.
 
-| Famille | Glyphes latins encore dans la source | Pourquoi |
+| Family | Latin glyphs still in the source | Why |
 |---|---|---|
-| Baloo 2, Bhai, Da, Tammudu | 0 à 1 (`ZWJ`) | `ZWJ` est cité par le code OpenType du script |
-| Paaji, Thambi, Chettan | 10 à 12 | `plusminus`, `uni25C1`, `uni25CC` dessinés autrement ; chasse de `uni1E09` et `uni0209` ; + leurs composants |
-| Bhaina | 89 | ponctuation et chiffres remontés d'environ 50 unités pour l'odia, plus la série `*_alt` |
-| Tamma | 58 | même ponctuation et mêmes chiffres que Bhaina, espace plus large de 100 unités |
+| Baloo 2, Bhai, Da, Tammudu | 0 to 1 (`ZWJ`) | `ZWJ` is named by the script's OpenType code |
+| Paaji, Thambi, Chettan | 10 to 12 | `plusminus`, `uni25C1`, `uni25CC` drawn differently; advance width of `uni1E09` and `uni0209`; plus their components |
+| Bhaina | 89 | punctuation and figures raised by about 50 units for Odia, plus the `*_alt` series |
+| Tamma | 58 | same punctuation and figures as Bhaina, space 100 units wider |
 
-Pour chaque surcharge, deux possibilités :
+Each override is one of two things:
 
-- c'est **voulu** (ponctuation de Bhaina et Tamma) : on la garde dans la source du script ;
-- c'est une **dérive** (une correction faite dans un seul fichier) : on supprime
-  le glyphe de la source du script, et la version commune est utilisée.
+- **intended** (Bhaina and Tamma punctuation): keep it in the script source;
+- **drift** (a fix made in one file only): delete the glyph from the script
+  source, and the shared version is used.
 
-`python scripts/list_overrides.py sources/BalooLatin.glyphs sources/BalooTamma2.glyphs`
-liste les surcharges d'une source et signale celles qui sont redevenues
-identiques à la base.
+`python3 scripts/list_overrides.py sources/BalooLatin.glyphs sources/BalooTamma2.glyphs`
+lists the overrides of a source and flags those that have become identical
+to the base again.
 
-## Au quotidien
+## Day-to-day work
 
-- **Corriger le latin** : ouvrir `BalooLatin.glyphs`, modifier, recompiler les
-  familles. Le crénage latin, `locl`, `frac`, `tnum`, `sups`… se trouvent aussi
-  dans ce fichier.
-- **Ajouter ou renommer un glyphe latin** : régénérer la liste des glyphes injectés :
-  `python scripts/latin_glyph_list.py sources/BalooLatin.glyphs sources/BalooLatin-glyphs.txt`
-- **Travailler un script** : ouvrir sa source. Le latin n'y apparaît plus. Pour
-  vérifier une composition mixte, ouvrir `BalooLatin.glyphs` à côté ou tester la
-  police compilée.
-- **Crénage entre le script et la ponctuation latine** : il reste dans la source
-  du script et fonctionne après la fusion, car les groupes de crénage latins sont
-  apportés par la base.
-- **Code OpenType d'un script qui cite un glyphe latin** : ce glyphe doit rester
-  dans la source du script. La fusion analyse le code du script *avant*
-  d'ajouter le latin et échoue sinon (c'est pourquoi `ZWJ` y reste).
+- **Fixing the Latin**: open `BalooLatin.glyphs`, edit, rebuild the
+  families. The Latin kerning, `locl`, `frac`, `tnum`, `sups`… are in this
+  file too.
+- **Adding or renaming a Latin glyph**: regenerate the list of added glyphs:
+  `python3 scripts/latin_glyph_list.py sources/BalooLatin.glyphs sources/BalooLatin-glyphs.txt`
+- **Working on a script**: open its source. The Latin no longer appears in
+  it. To check mixed text, open `BalooLatin.glyphs` alongside it or test the
+  built font.
+- **Kerning between the script and Latin punctuation**: it stays in the
+  script source and works after the merge, because the Latin kerning groups
+  come with the base.
+- **Script OpenType code that names a Latin glyph**: that glyph must stay in
+  the script source. The merge parses the script's code *before* adding the
+  Latin and fails otherwise (this is why `ZWJ` stays).
 
-## Infos de police : `sources/fontinfo.yaml`
+## Font info: `sources/fontinfo.yaml`
 
-La version, le designer, les URL, le fabricant, le copyright, la licence et
-le vendor des 10 familles se règlent dans `sources/fontinfo.yaml`, pas dans
-Font Info de Glyphs. Les valeurs communes sont en haut du fichier, et chaque
-famille peut les remplacer dans `families:`. C'est le cas du designer, qui
-est différent pour chaque écriture.
+The version, designers, URLs, manufacturer, copyright, license and vendor ID
+of the ten families are set in `sources/fontinfo.yaml`, not in Glyphs' Font
+Info. Common values are at the top of the file, and each family can override
+them under `families:`. This is the case for the designers, who are different
+for each script.
 
-`build.sh` écrit ces valeurs dans les sources avant chaque build
-(`scripts/apply_fontinfo.py`). Une valeur changée dans Glyphs est donc
-écrasée au build suivant. Pour appliquer sans compiler :
-
-```sh
-python3 scripts/apply_fontinfo.py sources/fontinfo.yaml           # écrit dans les sources
-python3 scripts/apply_fontinfo.py sources/fontinfo.yaml --check   # signale les écarts, sans écrire
-```
-
-- Écrire la version entre guillemets avec 3 chiffres après le point
-  (`"1.701"`) : sans guillemets, YAML lirait `1.700` comme `1.7`.
-- Un champ absent du fichier n'est pas touché (Creation Date, par exemple).
-- Une source n'est réenregistrée que si une valeur change.
-- Fonctionne avec les fichiers Glyphs 2 et Glyphs 3 (Bhaijaan est en
-  Glyphs 3).
-- Les métriques verticales et le nom de famille restent dans chaque source :
-  ils sont propres à chaque écriture.
-
-## Compiler
-
-Avec `gftools` (testé avec gftools 0.10.9, glyphsLib 6.17.2, ufomerge 1.9.8) :
+`build.sh` writes these values into the sources before every build
+(`scripts/apply_fontinfo.py`), so a value changed in Glyphs is overwritten by
+the next build. To apply them without building:
 
 ```sh
-./build.sh                # toutes les familles
-./build.sh BalooPaaji2    # une seule
+python3 scripts/apply_fontinfo.py sources/fontinfo.yaml           # write into the sources
+python3 scripts/apply_fontinfo.py sources/fontinfo.yaml --check   # report differences, write nothing
 ```
 
-Passer par `build.sh` plutôt que d'appeler `gftools builder` directement :
-pendant la fusion, gftools convertit `BalooLatin.glyphs` en
-`sources/BalooLatin.designspace` + UFO, et **réutilise cette conversion si
-elle existe déjà**. Sans l'effacer, une retouche du latin ne serait pas prise
-en compte. `build.sh` l'efface avant et après, et compile les familles une
-par une (deux builds parallèles dans `builder/` écraseraient le même
+- Write the version as a quoted string with 3 digits after the dot
+  (`"1.701"`): unquoted, YAML would read `1.700` as `1.7`.
+- A field missing from the file is left untouched (Creation Date, for
+  example).
+- A source is saved again only when a value changes.
+- Works with Glyphs 2 and Glyphs 3 files (Bhaijaan is a Glyphs 3 file).
+- Vertical metrics and family names stay in each source: they are specific
+  to each script.
+
+## Building
+
+See "Building the fonts" in `README.md` for the full build process. In
+short:
+
+```sh
+./build.sh                # all families
+./build.sh BalooPaaji2    # one family
+```
+
+Use `build.sh` rather than calling `gftools builder` directly: during the
+merge, gftools converts `BalooLatin.glyphs` to
+`sources/BalooLatin.designspace` + UFOs, and **reuses that conversion if it
+already exists**. Without deleting it, an edit to the Latin would be ignored.
+`build.sh` deletes it before and after, and builds the families one at a
+time (two parallel builds in `builder/` would overwrite the same
 `build.ninja`).
 
-Les configs utilisent les clés actuelles de `gftools builder` (`buildStatic`
-au lieu de `buildTTF`/`buildOTF`).
+The configs use the current `gftools builder` keys (`buildStatic` instead of
+`buildTTF`/`buildOTF`).
 
-## Vérification faite lors du découpage
+## Checks made when the sources were split
 
-Les 9 familles branchées sur la base ont été compilées avant et après le
-découpage avec `gftools builder`, puis comparées (`scripts/compare_builds.py`
-et `scripts/compare_pairs.py`) :
+The nine families connected to the base were built before and after the
+split with `gftools builder`, then compared (`scripts/compare_builds.py` and
+`scripts/compare_pairs.py`):
 
-- même jeu de glyphes et même cmap partout (seule exception : Da ne mappe plus
-  U+0000 sur `NULL`, sans effet) ;
-- mêmes features GPOS ; même GSUB, sauf les ajouts listés ci-dessous ;
-- 720 compositions HarfBuzz par famille (latin avec `locl` NLD/TRK/ROM/CAT,
-  fractions, exposants, ordinaux ; textes dans le script) : identiques pour
-  Baloo 2, Bhai, Bhaina, Chettan, Paaji et Tamma ;
-- toutes les paires de caractères de Paaji (1,3 million de compositions) :
-  seules 47 paires commençant par `Ľ` changent.
+- same glyph set and same cmap everywhere (one exception: Da no longer maps
+  U+0000 to `NULL`, with no effect);
+- same GPOS features; same GSUB, apart from the additions listed below;
+- 720 HarfBuzz runs per family (Latin with `locl` NLD/TRK/ROM/CAT,
+  fractions, superiors, ordinals; texts in the script): identical for
+  Baloo 2, Bhai, Bhaina, Chettan, Paaji and Tamma;
+- every character pair of Paaji (1.3 million runs): only 47 pairs starting
+  with `Ľ` change.
 
-Différences introduites, toutes venant de la base (Baloo 2), qui avait reçu
-des corrections que les autres fichiers n'avaient pas :
+Differences introduced, all coming from the base (Baloo 2), which had fixes
+the other files lacked:
 
-- **Thambi et Tammudu** : leurs features `tnum`, `sups`, `subs`, `numr`, `dnom`
-  et `frac` étaient vides, alors que les glyphes existent. Elles fonctionnent
-  désormais.
-- **Paaji et les autres** : crénage de `Ľ` (exceptions avec T, V, W, Y, ', *, 1, 7, ?)
-  repris de Baloo 2.
-- **Da** : quelques valeurs de crénage des chiffres en exposant (2 à 10 unités).
-- **`aalt`** ajouté là où il manquait (Baloo 2, Bhai, Chettan, Tammudu, Thambi).
-- **Contours** : 29 glyphes (Y, eth, five, carons, ₩…) ont une structure de
-  contours un peu différente (chevauchements, points de départ). Le dessin est
-  le même à l'œil.
+- **Thambi and Tammudu**: their `tnum`, `sups`, `subs`, `numr`, `dnom` and
+  `frac` features were empty, although the glyphs exist. They now work.
+- **Paaji and the others**: `Ľ` kerning (exceptions with T, V, W, Y, ', *,
+  1, 7, ?) taken from Baloo 2.
+- **Da**: a few kerning values of superior figures (2 to 10 units).
+- **`aalt`** added where it was missing (Baloo 2, Bhai, Chettan, Tammudu,
+  Thambi).
+- **Outlines**: 29 glyphs (Y, eth, five, carons, ₩…) have a slightly
+  different contour structure (overlaps, start points). They look the same.
 
 ## Baloo Bhaijaan 2
 
-Son latin a été reconstruit autrement : accents faits avec des marques
-combinantes (`acutecomb.case`…), accents isolés de chasse différente,
-ligatures `f_f_i`… Sur 490 glyphes communs, seuls 324 sont identiques à la
-base. Tant que ce latin n'est pas aligné sur `BalooLatin.glyphs` (ou
-l'inverse, si celui de Bhaijaan est le plus à jour), sa source reste complète
-et sa config n'utilise pas `includeSubsets`. Une fois les deux alignés,
-`scripts/strip_latin.py` fait le découpage :
+Its Latin was rebuilt differently: accents made from combining marks
+(`acutecomb.case`…), spacing accents with other widths, `f_f_i` ligatures…
+Of its 490 glyphs shared with the base, only 324 are identical. Until this
+Latin is aligned with `BalooLatin.glyphs` (or the other way round, if
+Bhaijaan's is the more recent one), its source stays complete and its config
+does not use `includeSubsets`. Once both are aligned, `scripts/strip_latin.py`
+does the split:
 
 ```sh
-python scripts/strip_latin.py sources/BalooBhaijaan2.glyphs sources/BalooLatin.glyphs sources/BalooBhaijaan2.glyphs
+python3 scripts/strip_latin.py sources/BalooBhaijaan2.glyphs sources/BalooLatin.glyphs sources/BalooBhaijaan2.glyphs
 ```
 
-et il suffit d'ajouter le bloc `includeSubsets` à `builder/BalooBhaijaan2.yaml`.
+then add the `includeSubsets` block to `builder/BalooBhaijaan2.yaml`.
 
-## Refaire le découpage depuis les sources d'origine
+## Redoing the split from the original sources
+
+Starting from the complete family sources (before the split):
 
 ```sh
-python scripts/extract_latin.py sources/Baloo2.glyphs sources/BalooLatin.glyphs
-python scripts/latin_glyph_list.py sources/BalooLatin.glyphs sources/BalooLatin-glyphs.txt
+python3 scripts/extract_latin.py sources/Baloo2.glyphs sources/BalooLatin.glyphs
+python3 scripts/latin_glyph_list.py sources/BalooLatin.glyphs sources/BalooLatin-glyphs.txt
 for f in Baloo2 BalooBhai2 BalooBhaina2 BalooChettan2 BalooDa2 BalooPaaji2 BalooTamma2 BalooTammudu2 BalooThambi2; do
-  python scripts/strip_latin.py sources/$f.glyphs sources/BalooLatin.glyphs sources/$f.glyphs
+  python3 scripts/strip_latin.py sources/$f.glyphs sources/BalooLatin.glyphs sources/$f.glyphs
 done
 ```
 
-`strip_latin.py` ne supprime un glyphe latin que si son dessin et sa chasse
-sont identiques à la base dans les deux masters. Sinon il le garde et le
-signale comme surcharge.
+`strip_latin.py` removes a Latin glyph only if its drawing and advance width
+are identical to the base in both masters. Otherwise it keeps it and reports
+it as an override.
