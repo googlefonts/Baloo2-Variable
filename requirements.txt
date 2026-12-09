@@ -1,0 +1,8 @@
+# Versions used to build and check the fonts (see README.md, "Building the fonts")
+gftools==0.10.9
+fontmake==3.12.2
+glyphsLib==6.17.2
+ufo2ft==3.11.0
+ufomerge==1.9.8
+fonttools==4.67.0
+PyYAML==6.0.3

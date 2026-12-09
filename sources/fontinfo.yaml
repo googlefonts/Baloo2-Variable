@@ -1,0 +1,50 @@
+# Font info of the ten Baloo 2 families.
+#
+# build.sh writes these values into the .glyphs sources before every build
+# (scripts/apply_fontinfo.py). Edit them here, not in Glyphs: a value
+# changed in Font Info would be overwritten by the next build.
+# A field missing from this file is left untouched.
+#
+# Available fields, common or per family:
+#   version          "1.701": quoted, with 3 digits after the dot
+#   date             2026-12-09 (Creation Date)
+#   designer, designerURL, manufacturer, manufacturerURL,
+#   copyright, license, licenseURL, vendorID, trademark, description
+
+# ------------------------------------------------------------ common values
+version: "1.700"
+designerURL: www.ektype.in
+manufacturer: Ek Type
+manufacturerURL: www.ektype.in
+copyright: Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+license: >-
+  This Font Software is licensed under the SIL Open Font License, Version 1.1.
+  This license is available with a FAQ at: http://scripts.sil.org/OFL
+licenseURL: http://scripts.sil.org/OFL
+vendorID: EKTF
+
+# ------------------------------------------------------- per-family values
+# A value given here replaces the common value for that family.
+families:
+  Baloo2:
+    designer: Sarang Kulkarni and Ek Type
+  BalooBhai2:
+    designer: Supriya Tembe, Noopur Datye and Ek Type
+  BalooBhaijaan2:
+    designer: Sanskriti Dholi, Noopur Datye and Ek Type
+    version: "1.701"   # already released as 1.701: remove this line once
+                       # the common version is higher than 1.701
+  BalooBhaina2:
+    designer: Yesha Goshar, Manish Minz, Shuchita Grover and Ek Type
+  BalooChettan2:
+    designer: Maithili Shingre, Unnati Kotecha and Ek Type
+  BalooDa2:
+    designer: Noopur Datye, Sulekha Rajkumar and Ek Type
+  BalooPaaji2:
+    designer: Shuchita Grover, Noopur Datye and Ek Type
+  BalooTamma2:
+    designer: Divya Kowshik, Shuchita Grover and Ek Type
+  BalooTammudu2:
+    designer: Maithili Shingre, Omkar Shende and Ek Type
+  BalooThambi2:
+    designer: Aadarsh Rajan and Ek Type

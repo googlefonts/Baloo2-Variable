@@ -1,21 +1,25 @@
 #!/bin/sh
-# Compile les familles Baloo 2 (toutes, ou celles passées en argument).
-#   ./build.sh                 toutes les familles
-#   ./build.sh BalooPaaji2     une seule
+# Build the Baloo 2 families (all of them, or the ones given as arguments).
+#   ./build.sh                 all families
+#   ./build.sh BalooPaaji2     one family
 set -e
 cd "$(dirname "$0")"
 
-# gftools convertit BalooLatin.glyphs en designspace + UFO à côté de la source
-# et réutilise cette conversion si elle existe : on l'efface pour que le build
-# parte toujours de la version actuelle du latin.
+# Font info (version, designers, URLs, license...): sources/fontinfo.yaml is
+# the reference; write it into the ten sources before building.
+python3 scripts/apply_fontinfo.py sources/fontinfo.yaml
+
+# gftools converts BalooLatin.glyphs to a designspace + UFOs next to the
+# source and reuses that conversion when it exists: delete it so that every
+# build starts from the current Latin.
 rm -rf sources/BalooLatin.designspace sources/BalooLatin-*.ufo
 
 if [ $# -eq 0 ]; then
   set -- $(ls builder/*.yaml | xargs -n1 basename | sed 's/\.yaml$//')
 fi
 cd builder
-# Une famille à la fois : deux builds parallèles dans ce dossier
-# écraseraient le même build.ninja.
+# One family at a time: two builds in this folder would overwrite the same
+# build.ninja.
 for fam in "$@"; do
   echo "== $fam"
   gftools builder "$fam.yaml"
