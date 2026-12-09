@@ -1,7 +1,8 @@
 sources:
   - ../sources/BalooBhaijaan2.glyphs
-outputDir: "../fonts"
-buildTTF: false
-buildOTF: false
+outputDir: ../fonts
+buildStatic: false
 buildWebfont: false
 buildVariable: true
+# Pas encore branché sur BalooLatin.glyphs : son latin a été reconstruit
+# différemment (accents, ligatures). Voir README-sources.md.

@@ -1,7 +1,12 @@
 sources:
   - ../sources/BalooTamma2.glyphs
-outputDir: "../fonts"
-buildTTF: false
-buildOTF: false
+outputDir: ../fonts
+buildStatic: false
 buildWebfont: false
 buildVariable: true
+# Le latin commun est injecté au build depuis BalooLatin.glyphs.
+# Un glyphe latin présent dans la source du script n'est pas remplacé :
+# c'est ainsi qu'un script garde ses propres versions (surcharges).
+includeSubsets:
+  - from: ../sources/BalooLatin.glyphs
+    glyphNamesFile: ../sources/BalooLatin-glyphs.txt
