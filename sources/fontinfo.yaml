@@ -12,15 +12,15 @@
 #   copyright, license, licenseURL, vendorID, trademark, description
 
 # ------------------------------------------------------------ common values
-version: "1.700"
+version: "1.800"
 designerURL: www.ektype.in
 manufacturer: Ek Type
 manufacturerURL: www.ektype.in
-copyright: Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+copyright: Copyright 2019 The Baloo 2 Project Authors (https://github.com/googlefonts/Baloo2-Variable)
 license: >-
   This Font Software is licensed under the SIL Open Font License, Version 1.1.
-  This license is available with a FAQ at: http://scripts.sil.org/OFL
-licenseURL: http://scripts.sil.org/OFL
+  This license is available with a FAQ at: https://openfontlicense.org
+licenseURL: https://openfontlicense.org
 vendorID: EKTF
 
 # ------------------------------------------------------- per-family values
@@ -32,8 +32,6 @@ families:
     designer: Supriya Tembe, Noopur Datye and Ek Type
   BalooBhaijaan2:
     designer: Sanskriti Dholi, Noopur Datye and Ek Type
-    version: "1.701"   # already released as 1.701: remove this line once
-                       # the common version is higher than 1.701
   BalooBhaina2:
     designer: Yesha Goshar, Manish Minz, Shuchita Grover and Ek Type
   BalooChettan2:

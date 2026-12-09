@@ -788,7 +788,7 @@ greaterequal,
 lessequal,
 approxequal,
 emptyset,
-infinity,
+"infinity",
 integral,
 Omega,
 Delta,
@@ -1378,11 +1378,11 @@ value = 0;
 name = "Axis Mappings";
 value = {
 wght = {
-400 = 400;
-500 = 500;
-600 = 592;
-700 = 704;
-800 = 800;
+"400" = 400;
+"500" = 500;
+"600" = 592;
+"700" = 704;
+"800" = 800;
 };
 };
 }
@@ -1754,7 +1754,58 @@ sub lam_alefWasla.ar by lam_alefWasla.ar.fina;
 sub YeChoti.ar by YeChoti.ar.fina;
 sub tehMarbuta.ar by tehMarbuta.ar.fina;
 sub tehMarbutagoal.ar by tehMarbutagoal.ar.fina;";
-notes = "#feature liga {\012##sub beh.ar.medi yehbarree.ar.fina by beh_yehbarree.ar.fina;\012##sub beh.ar.init yehbarree.ar.fina by beh_yehbarree.ar;\012#sub peh.ar.medi yehbarree.ar.fina by peh_yehbarree.ar.fina;\012#sub peh.ar.init yehbarree.ar.fina by peh_yehbarree.ar;\012#sub teh.ar.medi yehbarree.ar.fina by teh_yehbarree.ar.fina;\012#sub teh.ar.init yehbarree.ar.fina by teh_yehbarree.ar;\012#sub theh.ar.medi yehbarree.ar.fina by theh_yehbarree.ar.fina;\012#sub theh.ar.init yehbarree.ar.fina by theh_yehbarree.ar;\012#sub tteh.ar.medi yehbarree.ar.fina by tteh_yehbarree.ar.fina;\012#sub tteh.ar.init yehbarree.ar.fina by tteh_yehbarree.ar;\012#sub seen.ar.medi yehbarree.ar.fina by seen_yehbarree.ar.fina;\012#sub seen.ar.init yehbarree.ar.fina by seen_yehbarree.ar;\012#sub sheen.ar.medi yehbarree.ar.fina by sheen_yehbarree.ar.fina;\012#sub sheen.ar.init yehbarree.ar.fina by sheen_yehbarree.ar;\012#sub kaf.ar.medi yehbarree.ar.fina by kaf_yehbarree.ar.fina;\012#sub kaf.ar.init yehbarree.ar.fina by kaf_yehbarree.ar;\012#sub keheh.ar.medi yehbarree.ar.fina by keheh_yehbarree.ar.fina;\012#sub keheh.ar.init yehbarree.ar.fina by keheh_yehbarree.ar;\012#sub gaf.ar.medi yehbarree.ar.fina by gaf_yehbarree.ar.fina;\012#sub gaf.ar.init yehbarree.ar.fina by gaf_yehbarree.ar;\012#sub lam.ar.medi yehbarree.ar.fina by lam_yehbarree.ar.fina;\012#sub lam.ar.init yehbarree.ar.fina by lam_yehbarree.ar;\012##sub meem.ar.medi yehbarree.ar.fina by meem_yehbarree.ar.fina;\012##sub meem.ar.init yehbarree.ar.fina by meem_yehbarree.ar;\012#sub noon.ar.medi yehbarree.ar.fina by noon_yehbarree.ar.fina;\012#sub noon.ar.init yehbarree.ar.fina by noon_yehbarree.ar;\012#sub yeh.ar.medi yehbarree.ar.fina by yeh_yehbarree.ar.fina;\012#sub yehHamzaabove.ar.medi yehbarree.ar.fina by yehHamzaabove_yehbarree.ar.fina;\012#sub yehHamzaabove.ar.init yehbarree.ar.fina by yehHamzaabove_yehbarree.ar;\012#sub hehgoal.ar.init yehbarree.ar.fina by hehgoal_yehbarree.ar;\012#sub tah.ar.init yehbarree.ar.fina by tah_yehbarree.ar;\012#sub tah.ar.medi yehbarree.ar.fina by tah_yehbarree.ar.fina;\012#sub zah.ar.init yehbarree.ar.fina by zah_yehbarree.ar;\012#sub zah.ar.medi yehbarree.ar.fina by zah_yehbarree.ar.fina;\012#sub YeChoti.ar.init yehbarree.ar.fina by yeh_yehbarree.ar;\012#sub YeChoti.ar.medi yehbarree.ar.fina by yeh_yehbarree.ar.fina;\012#sub hah.ar.medi yehbarree.ar.fina by hah_yehbarree.ar.fina;\012#sub hah.ar.init yehbarree.ar.fina by hah_yehbarree.ar;\012#sub khah.ar.medi yehbarree.ar.fina by khah_yehbarree.ar.fina;\012#sub khah.ar.init yehbarree.ar.fina by khah_yehbarree.ar;\012#sub jeem.ar.medi yehbarree.ar.fina by jeem_yehbarree.ar.fina;\012#sub jeem.ar.init yehbarree.ar.fina by jeem_yehbarree.ar;\012#sub tcheh.ar.medi yehbarree.ar.fina by tcheh_yehbarree.ar.fina;\012#sub tcheh.ar.init yehbarree.ar.fina by tcheh_yehbarree.ar;\012#sub feh.ar.medi yehbarree.ar.fina by feh_yehbarree.ar.fina;\012#sub feh.ar.init yehbarree.ar.fina by feh_yehbarree.ar;\012#sub qaf.ar.medi yehbarree.ar.fina by qaf_yehbarree.ar.fina;\012#sub qaf.ar.init yehbarree.ar.fina by qaf_yehbarree.ar;\012#sub veh.ar.medi yehbarree.ar.fina by veh_yehbarree.ar.fina;\012#sub veh.ar.init yehbarree.ar.fina by veh_yehbarree.ar;\012#} liga";
+notes = "#feature liga {
+##sub beh.ar.medi yehbarree.ar.fina by beh_yehbarree.ar.fina;
+##sub beh.ar.init yehbarree.ar.fina by beh_yehbarree.ar;
+#sub peh.ar.medi yehbarree.ar.fina by peh_yehbarree.ar.fina;
+#sub peh.ar.init yehbarree.ar.fina by peh_yehbarree.ar;
+#sub teh.ar.medi yehbarree.ar.fina by teh_yehbarree.ar.fina;
+#sub teh.ar.init yehbarree.ar.fina by teh_yehbarree.ar;
+#sub theh.ar.medi yehbarree.ar.fina by theh_yehbarree.ar.fina;
+#sub theh.ar.init yehbarree.ar.fina by theh_yehbarree.ar;
+#sub tteh.ar.medi yehbarree.ar.fina by tteh_yehbarree.ar.fina;
+#sub tteh.ar.init yehbarree.ar.fina by tteh_yehbarree.ar;
+#sub seen.ar.medi yehbarree.ar.fina by seen_yehbarree.ar.fina;
+#sub seen.ar.init yehbarree.ar.fina by seen_yehbarree.ar;
+#sub sheen.ar.medi yehbarree.ar.fina by sheen_yehbarree.ar.fina;
+#sub sheen.ar.init yehbarree.ar.fina by sheen_yehbarree.ar;
+#sub kaf.ar.medi yehbarree.ar.fina by kaf_yehbarree.ar.fina;
+#sub kaf.ar.init yehbarree.ar.fina by kaf_yehbarree.ar;
+#sub keheh.ar.medi yehbarree.ar.fina by keheh_yehbarree.ar.fina;
+#sub keheh.ar.init yehbarree.ar.fina by keheh_yehbarree.ar;
+#sub gaf.ar.medi yehbarree.ar.fina by gaf_yehbarree.ar.fina;
+#sub gaf.ar.init yehbarree.ar.fina by gaf_yehbarree.ar;
+#sub lam.ar.medi yehbarree.ar.fina by lam_yehbarree.ar.fina;
+#sub lam.ar.init yehbarree.ar.fina by lam_yehbarree.ar;
+##sub meem.ar.medi yehbarree.ar.fina by meem_yehbarree.ar.fina;
+##sub meem.ar.init yehbarree.ar.fina by meem_yehbarree.ar;
+#sub noon.ar.medi yehbarree.ar.fina by noon_yehbarree.ar.fina;
+#sub noon.ar.init yehbarree.ar.fina by noon_yehbarree.ar;
+#sub yeh.ar.medi yehbarree.ar.fina by yeh_yehbarree.ar.fina;
+#sub yehHamzaabove.ar.medi yehbarree.ar.fina by yehHamzaabove_yehbarree.ar.fina;
+#sub yehHamzaabove.ar.init yehbarree.ar.fina by yehHamzaabove_yehbarree.ar;
+#sub hehgoal.ar.init yehbarree.ar.fina by hehgoal_yehbarree.ar;
+#sub tah.ar.init yehbarree.ar.fina by tah_yehbarree.ar;
+#sub tah.ar.medi yehbarree.ar.fina by tah_yehbarree.ar.fina;
+#sub zah.ar.init yehbarree.ar.fina by zah_yehbarree.ar;
+#sub zah.ar.medi yehbarree.ar.fina by zah_yehbarree.ar.fina;
+#sub YeChoti.ar.init yehbarree.ar.fina by yeh_yehbarree.ar;
+#sub YeChoti.ar.medi yehbarree.ar.fina by yeh_yehbarree.ar.fina;
+#sub hah.ar.medi yehbarree.ar.fina by hah_yehbarree.ar.fina;
+#sub hah.ar.init yehbarree.ar.fina by hah_yehbarree.ar;
+#sub khah.ar.medi yehbarree.ar.fina by khah_yehbarree.ar.fina;
+#sub khah.ar.init yehbarree.ar.fina by khah_yehbarree.ar;
+#sub jeem.ar.medi yehbarree.ar.fina by jeem_yehbarree.ar.fina;
+#sub jeem.ar.init yehbarree.ar.fina by jeem_yehbarree.ar;
+#sub tcheh.ar.medi yehbarree.ar.fina by tcheh_yehbarree.ar.fina;
+#sub tcheh.ar.init yehbarree.ar.fina by tcheh_yehbarree.ar;
+#sub feh.ar.medi yehbarree.ar.fina by feh_yehbarree.ar.fina;
+#sub feh.ar.init yehbarree.ar.fina by feh_yehbarree.ar;
+#sub qaf.ar.medi yehbarree.ar.fina by qaf_yehbarree.ar.fina;
+#sub qaf.ar.init yehbarree.ar.fina by qaf_yehbarree.ar;
+#sub veh.ar.medi yehbarree.ar.fina by veh_yehbarree.ar.fina;
+#sub veh.ar.init yehbarree.ar.fina by veh_yehbarree.ar;
+#} liga";
 tag = fina;
 },
 {
@@ -2114,20 +2165,26 @@ value = 0;
 id = UUID0;
 metricValues = (
 {
+over = 0;
 pos = 1080;
 },
 {
+over = 0;
 pos = 602;
 },
 {
+over = 0;
 pos = 460;
 },
 {
+over = 0;
 },
 {
+over = 0;
 pos = -524;
 },
 {
+over = 0;
 }
 );
 name = Regular;
@@ -2174,20 +2231,26 @@ iconName = Bold;
 id = UUID1;
 metricValues = (
 {
+over = 0;
 pos = 1080;
 },
 {
+over = 0;
 pos = 606;
 },
 {
+over = 0;
 pos = 479;
 },
 {
+over = 0;
 },
 {
+over = 0;
 pos = -524;
 },
 {
+over = 0;
 }
 );
 name = ExtraBold;
@@ -45296,7 +45359,7 @@ width = 713;
 unicode = 8709;
 },
 {
-glyphname = infinity;
+glyphname = "infinity";
 layers = (
 {
 layerId = UUID0;
@@ -87756,6 +87819,7 @@ layers = (
 anchors = (
 {
 name = "#entry";
+pos = (0,0);
 }
 );
 layerId = UUID0;
@@ -87779,6 +87843,7 @@ width = 10;
 anchors = (
 {
 name = "#entry";
+pos = (0,0);
 }
 );
 layerId = UUID1;
@@ -87812,6 +87877,7 @@ pos = (82,0);
 },
 {
 name = "#exit";
+pos = (0,0);
 }
 );
 layerId = UUID1;
@@ -87846,6 +87912,7 @@ pos = (148,0);
 },
 {
 name = "#exit";
+pos = (0,0);
 }
 );
 layerId = UUID0;
@@ -87887,6 +87954,7 @@ pos = (88,0);
 },
 {
 name = "#exit";
+pos = (0,0);
 }
 );
 layerId = UUID1;
@@ -87921,6 +87989,7 @@ pos = (114,0);
 },
 {
 name = "#exit";
+pos = (0,0);
 }
 );
 layerId = UUID0;
@@ -94085,7 +94154,7 @@ key = copyrights;
 values = (
 {
 language = dflt;
-value = "Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)";
+value = "Copyright 2019 The Baloo 2 Project Authors (https://github.com/googlefonts/Baloo2-Variable)";
 }
 );
 },
@@ -94120,7 +94189,7 @@ key = licenses;
 values = (
 {
 language = dflt;
-value = "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL";
+value = "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org";
 }
 );
 },
@@ -94130,13 +94199,15 @@ value = EKTF;
 },
 {
 key = licenseURL;
-value = "http://scripts.sil.org/OFL";
+value = "https://openfontlicense.org";
 }
 );
 settings = {
 disablesNiceNames = 1;
 };
+stems = (
+);
 unitsPerEm = 1000;
 versionMajor = 1;
-versionMinor = 701;
+versionMinor = 800;
 }

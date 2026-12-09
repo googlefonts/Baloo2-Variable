@@ -99,7 +99,7 @@ name = allsmall;
 notes = "Kasmall1.te Khasmall1.te Gasmall1.te Ghasmall1.te Ngasmall1.te Casmall1.te Chasmall1.te Jasmall1.te Jhasmall1.te Jhasmall3.te Nyasmall1.te Ttasmall1.te Tthasmall1.te Ddasmall1.te Ddhasmall1.te Nnasmall1.te Tasmall1.te Thasmall1.te Dasmall1.te Dhasmall1.te Nasmall1.te Pasmall1.te Phasmall1.te Basmall1.te Bhasmall1.te Masmall1.te Yasmall1.te Rasmall1.te Rrasmall1.te Lasmall1.te Llasmall1.te Vasmall1.te Shasmall1.te Ssasmall1.te Sasmall1.te Hasmall1.te VocalicLsmall2.te VocalicLlsmall2.te TtRasmall1.te TRasmall1.te GRasmall1.te KaSsasmall1.te RasmallAlt1.te RasmallAlt2.te RasmallAlt3.te RasmallAlt4.te RasmallAlt5.te RasmallAlt6.te RasmallAlt7.te SsasmallAlt1.te Kasmall2.te Khasmall2.te Gasmall2.te Ghasmall2.te Ngasmall2.te Casmall2.te Chasmall2.te Jasmall2.te Jhasmall2.te Nyasmall2.te Ttasmall2.te Tthasmall2.te Ddasmall2.te Ddhasmall2.te Nnasmall2.te Tasmall2.te Thasmall2.te Dasmall2.te Dhasmall2.te Nasmall2.te Pasmall2.te Phasmall2.te Basmall2.te Bhasmall2.te Masmall2.te Yasmall2.te Rasmall2.te Rrasmall2.te Lasmall2.te Llasmall2.te Vasmall2.te Shasmall2.te Ssasmall2.te Sasmall2.te Hasmall2.te VocalicLsmall3.te VocalicLlsmall3.te TtRasmall2.te TRasmall2.te GRasmall2.te KaSsasmall2.te matraVocalicR1.te matraVocalicRr1.te";
 }
 );
-copyright = "Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)";
+copyright = "Copyright 2019 The Baloo 2 Project Authors (https://github.com/googlefonts/Baloo2-Variable)";
 customParameters = (
 {
 name = unicodeRanges;
@@ -134,7 +134,7 @@ value = 1;
 },
 {
 name = license;
-value = "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL";
+value = "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org";
 },
 {
 name = fsType;
@@ -147,7 +147,7 @@ value = EKTF;
 },
 {
 name = licenseURL;
-value = "http://scripts.sil.org/OFL";
+value = "https://openfontlicense.org";
 },
 {
 name = "Decompose Components in Variable Font";
@@ -122541,5 +122541,5 @@ manufacturer = "Ek Type";
 manufacturerURL = www.ektype.in;
 unitsPerEm = 1000;
 versionMajor = 1;
-versionMinor = 700;
+versionMinor = 800;
 }

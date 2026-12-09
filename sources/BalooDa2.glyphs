@@ -98,7 +98,7 @@ code = "SignU_alt.bn SignUu_alt.bn SignRu_alt.bn Hasant.bn SignLru.bn SignLruu.b
 name = BelowBaseMark2;
 }
 );
-copyright = "Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)";
+copyright = "Copyright 2019 The Baloo 2 Project Authors (https://github.com/googlefonts/Baloo2-Variable)";
 customParameters = (
 {
 name = unicodeRanges;
@@ -133,7 +133,7 @@ value = 1;
 },
 {
 name = license;
-value = "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL";
+value = "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org";
 },
 {
 name = fsType;
@@ -146,7 +146,7 @@ value = EKTF;
 },
 {
 name = licenseURL;
-value = "http://scripts.sil.org/OFL";
+value = "https://openfontlicense.org";
 },
 {
 name = "Decompose Components in Variable Font";
@@ -118164,5 +118164,5 @@ manufacturer = "Ek Type";
 manufacturerURL = www.ektype.in;
 unitsPerEm = 1000;
 versionMajor = 1;
-versionMinor = 700;
+versionMinor = 800;
 }

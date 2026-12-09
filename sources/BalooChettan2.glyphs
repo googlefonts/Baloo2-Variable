@@ -38,7 +38,7 @@ code = "CaCa.mlm CaCha.mlm TtaTta.mlm DdaDdha.mlm DaDa.mlm PaTa.mlm PaNa.mlm PaL
 name = "@matraRu2";
 }
 );
-copyright = "Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)";
+copyright = "Copyright 2019 The Baloo 2 Project Authors (https://github.com/googlefonts/Baloo2-Variable)";
 customParameters = (
 {
 name = unicodeRanges;
@@ -102,7 +102,7 @@ wght = {
 },
 {
 name = license;
-value = "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL";
+value = "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org";
 },
 {
 name = vendorID;
@@ -110,7 +110,7 @@ value = EKTF;
 },
 {
 name = licenseURL;
-value = "http://scripts.sil.org/OFL";
+value = "https://openfontlicense.org";
 },
 {
 name = "Variable Font File Name";
@@ -50135,5 +50135,5 @@ GSDimensionPlugin.Dimensions = {
 };
 };
 versionMajor = 1;
-versionMinor = 700;
+versionMinor = 800;
 }
