@@ -65,6 +65,32 @@ identiques à la base.
   dans la source du script. La fusion analyse le code du script *avant*
   d'ajouter le latin et échoue sinon (c'est pourquoi `ZWJ` y reste).
 
+## Infos de police : `sources/fontinfo.yaml`
+
+La version, le designer, les URL, le fabricant, le copyright, la licence et
+le vendor des 10 familles se règlent dans `sources/fontinfo.yaml`, pas dans
+Font Info de Glyphs. Les valeurs communes sont en haut du fichier, et chaque
+famille peut les remplacer dans `families:`. C'est le cas du designer, qui
+est différent pour chaque écriture.
+
+`build.sh` écrit ces valeurs dans les sources avant chaque build
+(`scripts/apply_fontinfo.py`). Une valeur changée dans Glyphs est donc
+écrasée au build suivant. Pour appliquer sans compiler :
+
+```sh
+python3 scripts/apply_fontinfo.py sources/fontinfo.yaml           # écrit dans les sources
+python3 scripts/apply_fontinfo.py sources/fontinfo.yaml --check   # signale les écarts, sans écrire
+```
+
+- Écrire la version entre guillemets avec 3 chiffres après le point
+  (`"1.701"`) : sans guillemets, YAML lirait `1.700` comme `1.7`.
+- Un champ absent du fichier n'est pas touché (Creation Date, par exemple).
+- Une source n'est réenregistrée que si une valeur change.
+- Fonctionne avec les fichiers Glyphs 2 et Glyphs 3 (Bhaijaan est en
+  Glyphs 3).
+- Les métriques verticales et le nom de famille restent dans chaque source :
+  ils sont propres à chaque écriture.
+
 ## Compiler
 
 Avec `gftools` (testé avec gftools 0.10.9, glyphsLib 6.17.2, ufomerge 1.9.8) :
